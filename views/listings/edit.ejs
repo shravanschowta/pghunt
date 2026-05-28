@@ -1,0 +1,45 @@
+<%layout("/layouts/boilerplate")%>
+<body>
+    <div class="row mt-3">
+    <div class="col-8 offset-2">
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation" novalidate>
+        <br>
+        <h3>Edit listing</h3>
+        <div class="mb-3">
+        <label for="title" form="class-label">Title</label>
+        <input required name="listing[title]"  class="form-control" value="<%=listing.title%>" type="text">
+        <div class="invalid-feedback">required</div>
+        </div>
+        <div class="mb-3">
+        <label for="description" form="class-label">Description</label>
+        <textarea required name="listing[description]" class="form-control" type="text"> <%= listing.description %></textarea>
+        <div class="invalid-feedback">required</div>
+        </div>
+        <div class="mb-3">
+        <label for="image" form="class-label">Image</label>
+        <input required name="listing[image]" class="form-control" value="<%=listing.image%>" type="text">
+        <div class="invalid-feedback">required</div>
+        </div>
+        <div class="mb-3">
+        <label for="price" form="class-label">Price</label>
+        <input required name="listing[price]" class="form-control" value="<%= listing.price %>" type="number">
+        <div class="invalid-feedback">required</div>
+        </div>
+        <div class="row">
+        <div class="mb-3 col-md-8">
+        <label for="location" form="class-label">Location</label>
+        <input required name="listing[location]" class="form-control" value="<%= listing.location %>" type="text">
+        <div class="invalid-feedback">required</div>
+        </div>
+        <div class="mb-3 col-md-4">
+        <label for="country" form="class-label">Country</label>
+        <input required name="listing[country]" class="form-control" value="<%=listing.country%>" type="text">
+        <div class="invalid-feedback">required</div>
+        </div>
+        </div>
+        <button class="btn btn-dark edit-btn mt-3">edit</button>
+        <br><br>
+    </form>
+    </div>
+    </div>
+</body>
