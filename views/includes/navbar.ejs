@@ -1,14 +1,26 @@
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
-    <i class="fa-brands fa-airbnb"></i>
+    <!-- <i class="fa-brands fa-airbnb"></i> -->
+     <a href="/listings" class="navbar-brand">
+   <img src="/images/logo.jpg" alt="Logo" class="logo" style="height: 80px; width: auto; object-fit: contain;">
+</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link " href="/">Home</a>
-        <a class="nav-link" href="/listings">All listings</a>
+        <a class="nav-link" href="/listings">Explore</a>
+        
+      </div>
+      <div class="navbar-nav ms-auto">
         <a class="nav-link" href="/listings/new">Add new listing</a>
+        <% if(!currUser){ %>
+        <a class="nav-link " href="/login"><b>Log in</b></a>
+        <a class="nav-link" href="/signup"><b>Sign up</b></a>
+        <% } %>
+        <% if(currUser){ %>
+        <a class="nav-link" href="/logout">Log out</a>
+        <% } %>
       </div>
     </div>
   </div>

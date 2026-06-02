@@ -9,9 +9,15 @@ const ListingSchema=new Schema({
     },
     description:String,
     image:{
-        default:"https://images.search.yahoo.com/search/images;_ylt=Awrg4lAYMf9pJgIAMU5XNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3BpdnM-?p=no+image+icon&fr2=piv-web&type=E210US885G0&fr=mcafee&imgurl=https%3A%2F%2Fcdn.vectorstock.com%2Fi%2F500p%2F19%2F58%2Fno-image-vector-30371958.jpg",
-        type:String,
-        set:(v)=>v===""?"https://images.search.yahoo.com/search/images;_ylt=Awrg4lAYMf9pJgIAMU5XNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3BpdnM-?p=no+image+icon&fr2=piv-web&type=E210US885G0&fr=mcafee&imgurl=https%3A%2F%2Fcdn.vectorstock.com%2Fi%2F500p%2F19%2F58%2Fno-image-vector-30371958.jpg":v,
+        url: {
+            type: String,
+            default: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+            set: (v) => v === "" ? "https://images.unsplash.com/photo-1507525428034-b723cf961d3e" : v,
+        },
+        filename: {
+            type: String,
+            default: "listingimage",
+        }
     },
     price:Number,
     location:String,
@@ -22,6 +28,21 @@ const ListingSchema=new Schema({
             ref:"Review",
         },
     ],
+    owner:{
+        type:Schema.Types.ObjectId,
+        ref:"User",
+    },
+    geometry:{
+        type:{
+            type:String,
+            enum:["Point"],
+            required:true,
+        },
+    coordinates:{
+        type:[Number],
+        required:true,
+    }
+}
 });
 
 ListingSchema.post("findOneAndDelete",async(listing)=>{
