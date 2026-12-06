@@ -18,7 +18,7 @@ const ListingSchema=new Schema({
             type: String,
             default: "listingimage",
         }
-    },
+    },  
     price:Number,
     location:String,
     country:String,

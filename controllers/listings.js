@@ -1,7 +1,7 @@
 const Listing=require("../models/listing");
 const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken=process.env.MAP_TOKEN;
-const geocodingClient = mbxGeocoding({ accessToken: mapToken });
+const geocodingClient = mapToken ? mbxGeocoding({ accessToken: mapToken }) : null;
 
 module.exports.index=async (req, res) => {
     const allListings = await Listing.find({});
@@ -17,19 +17,31 @@ module.exports.showListing=async (req, res) => {
     const listing = await Listing.findById(id).populate({path:"reviews",populate:{path:"author"}}).populate("owner");
     if(!listing){
       req.flash("error","Listing does not exist");  
-      res.redirect("/listings");
+      return res.redirect("/listings");
     }
     res.render("listings/show.ejs", { listing });
 }
 
 module.exports.createListing=async (req, res,next) => {
+    if (!geocodingClient) {
+        req.flash("error", "Mapbox token is not configured");
+        return res.redirect("/listings/new");
+    }
     let response=await geocodingClient.forwardGeocode({
   query: req.body.listing.location,
   limit: 1
 })
   .send()
-    console.log(response);
-    
+
+    if (!response.body.features || !response.body.features.length) {
+        req.flash("error", "Could not find coordinates for the given location");
+        return res.redirect("/listings/new");
+    }
+
+    if (!req.file) {
+        req.flash("error", "Please upload a listing image");
+        return res.redirect("/listings/new");
+    }
 
     let url=req.file.path;
     let filename=req.file.filename;
